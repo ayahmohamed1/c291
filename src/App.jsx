@@ -75,6 +75,7 @@ function CustomVideoPlayer({ src, poster }) {
 export default function App() {
   const [isEnvelopeOpened, setIsEnvelopeOpened] = useState(false);
   const [showMain, setShowMain] = useState(false);
+  const audioRef = useRef(null);
 
   const PHOTOS = [
     { id: 1, src: '/images/photo3.jpg', classes: 'absolute top-[16%] left-[4%] sm:left-[8%] w-[45%] sm:w-[32%]', rotate: -8 },
@@ -89,8 +90,18 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleEnvelopeOpen = () => {
+    if (isEnvelopeOpened) return;
+
+    setIsEnvelopeOpened(true);
+    audioRef.current?.play().catch((error) => {
+      console.error('Unable to play the song:', error);
+    });
+  };
+
   return (
     <div className={`w-full bg-[#3B0811] text-white ${showMain ? 'overflow-y-auto' : 'h-screen overflow-hidden'}`}>
+      <audio ref={audioRef} src="/images/song.mp3" preload="auto" />
       
       {/* ================= SECTION 1: THE ENVELOPE ================= */}
       <AnimatePresence>
@@ -111,7 +122,7 @@ export default function App() {
 
             <div 
               className="relative flex h-52 w-72 items-center justify-center cursor-pointer overflow-hidden sm:h-56 sm:w-80"
-              onClick={() => setIsEnvelopeOpened(true)}
+              onClick={handleEnvelopeOpen}
             >
               <motion.img 
                 src="/images/envelope-closed.png"
